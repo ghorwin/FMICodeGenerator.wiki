@@ -2,7 +2,7 @@
 
 ## User Guide
 
-The readme.md file (see [main project](../../code) page) holds an introduction to the tool and the usage.
+The readme.md file (see [main project](..) page) holds an introduction to the tool and the usage.
 
 ## API
 
