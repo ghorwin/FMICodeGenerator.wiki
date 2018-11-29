@@ -6,7 +6,7 @@ The readme.md file (see main project page) holds an introduction to the tool and
 
 ## API
 
-To use the FMU code generated from other software, you can use the Python-API provided by the Python library. Basically, you create an instance of class `FMIGenerator()`, specify its attributes and call the member function `generate()`. As simple as that :-)
+To use the FMUCodeGenerator functionality from other software, you can use the Python-API provided by the Python library. Basically, you create an instance of class `FMIGenerator()`, specify its attributes and call the member function `generate()`. As simple as that :-)
 
 ```python
 # import FMIGenerator class and data types
