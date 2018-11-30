@@ -12,7 +12,7 @@ Step 2: **For development**
         $ sudo apt-get install qttools5.dev  
 
 
-Step 3: **To get the plugin loader **(have to build PyQt from source)
+Step 3: **To get the plugin loader** (have to build PyQt from source)
 
         _Select Versions_
        
@@ -24,20 +24,20 @@ Step 3: **To get the plugin loader **(have to build PyQt from source)
 
 Step 4: **Build SIP**
 
-       $ wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.19.8/sip-4.19.8.tar.gz
-       $ tar xzvf sip-4.19.8.tar.gz
-       $ cd sip-4.19.8
-       $ python configure.py
-       $ make
-       $ sudo make install  
+        $ wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.19.8/sip-4.19.8.tar.gz
+        $ tar xzvf sip-4.19.8.tar.gz
+        $ cd sip-4.19.8
+        $ python configure.py
+        $ make
+        $ sudo make install  
 
 
-Build PyQt5
+Step 5: **Build PyQt5**
 
-$ wget https://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.10.1/PyQt5_gpl-5.10.1.tar.gz
-$ tar xzvf PyQt5_gpl-5.10.1.tar.gz
-$ cd PyQt5_gpl-5.10.1
-$ python configure.py
-$ make
-$ sudo make install
+        $ wget https://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.10.1/PyQt5_gpl-5.10.1.tar.gz
+        $ tar xzvf PyQt5_gpl-5.10.1.tar.gz
+        $ cd PyQt5_gpl-5.10.1
+        $ python configure.py
+        $ make
+        $ sudo make install
 
