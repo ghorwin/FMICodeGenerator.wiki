@@ -2,9 +2,13 @@
 
 ## Ubuntu 18.04 
 
-Step 1: **To get UI to load**
+In order to run a PyQt5 application, you need to install the package `python-pyqt5`:
+```bash
+$ sudo apt-get install python-pyqt5
+```
 
-        $ sudo apt-get install python-pyqt5
+### Development setup
+
         $ sudo apt-get install qttools5-dev-tools
         $ sudo apt-get install qttools5.dev  
 
