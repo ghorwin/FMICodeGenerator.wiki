@@ -2,33 +2,31 @@
 
 ## Ubuntu 18.04 
 
-Step 1: To get UI to load
-    * sudo apt-get install python-pyqt5
+Step 1: **To get UI to load**
+        $ sudo apt-get install python-pyqt5
 
-Step 2: For development
-    * sudo apt-get install qttools5-dev-tools
-    * sudo apt-get install qttools5.dev  
-
-
-Step 3: To get the plugin loader (have to build PyQt from source)
+Step 2: **For development**
+        $ sudo apt-get install qttools5-dev-tools
+        $ sudo apt-get install qttools5.dev  
 
 
-Check/Select Versions
+Step 3: **To get the plugin loader **(have to build PyQt from source)
+        _Select Versions_
+       
+        $ export QT_SELECT=qt5
+        $ qmake --version
+        $ QMake version 3.1
+        $ Using Qt version 5.9.5 in /usr/lib/x86_64-linux-gnu  
 
-$ export QT_SELECT=qt5
-$ qmake --version
-QMake version 3.1
-Using Qt version 5.9.5 in /usr/lib/x86_64-linux-gnu  
 
+Step 4: **Build SIP**
 
-Build SIP
-
-$ wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.19.8/sip-4.19.8.tar.gz
-$ tar xzvf sip-4.19.8.tar.gz
-$ cd sip-4.19.8
-$ python configure.py
-$ make
-$ sudo make install  
+       $ wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.19.8/sip-4.19.8.tar.gz
+       $ tar xzvf sip-4.19.8.tar.gz
+       $ cd sip-4.19.8
+       $ python configure.py
+       $ make
+       $ sudo make install  
 
 
 Build PyQt5
