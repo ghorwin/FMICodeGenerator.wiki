@@ -13,14 +13,13 @@ Step 2: **For development**
 
 
 Step 3: **To get the plugin loader** (have to build PyQt from source)
-
-        **_Select Versions_**
+        
+        Select Versions
        
-
-        $ export QT_SELECT=qt5
-        $ qmake --version
-        $ QMake version 3.1
-        $ Using Qt version 5.9.5 in /usr/lib/x86_64-linux-gnu  
+         $ export QT_SELECT=qt5
+         $ qmake --version
+         $ QMake version 3.1
+         $ Using Qt version 5.9.5 in /usr/lib/x86_64-linux-gnu  
 
 
 Step 4: **Build SIP**
