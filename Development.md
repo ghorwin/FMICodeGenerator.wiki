@@ -13,8 +13,7 @@ Step 2: **For development**
 
 
 Step 3: **To get the plugin loader** (have to build PyQt from source)
-
-        _Select Versions_
+        **_Select Versions_**
        
         $ export QT_SELECT=qt5
         $ qmake --version
