@@ -1,18 +1,13 @@
 # PyQt5 setup 
 
-## Ubuntu 16.04 
+## Ubuntu
 
 In order to run a PyQt5 application, you need to install the package `python-pyqt5`:
 ```bash
 $ sudo apt-get install python-pyqt5
 ```
 
-## Ubuntu 18.04 
-
-In order to run a PyQt5 application, you need to install the package `python-pyqt5`:
-```bash
-$ sudo apt-get install python-pyqt5
-```
+(tested with Ubuntu 16.04 and 18.04)
 
 ### Qt Libraries and Python Bindings
 
