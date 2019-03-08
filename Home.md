@@ -20,10 +20,12 @@ fmiGen.modelName = "MyFirstFMU"
 fmiGen.description = "My first auto-generated FMU. Awesome, right?"
 fmiGen.targetPath = "../fmus" # relative path to current working directory or absolute file path
 
+# add variables to export
+v = VarDef("InputVar1", "continuous", "input", "exact", "Real") # valueRef will be given automatically
+v.startValue = 15
+fmiGenerator.variables.append(v)
+
 # now generate the FMU
 fmiGen.generate()
-
-# and print the messages collected along the way
-fmiGen.printMessages()
 ```
 
