@@ -43,6 +43,10 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 
 #### State-less P-controller
 
+`tests/check/p_control`
+
+Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
+
 - input var: real, continuous, T (temperature in K)
 - output var: real, continuous, W (heating power in W)
 - parameter: real, fixed, k_p (P-control constant)
