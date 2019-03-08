@@ -29,3 +29,39 @@ fmiGenerator.variables.append(v)
 fmiGen.generate()
 ```
 
+## FMU Compliance Checker Testing Procedure
+
+The FMUs created by the FMIGenerator are only backbones and lack specific functionality. To test the correct export, we will follow this procedure:
+
+1. define an FMU with given parameters and variables according to the defined test scenario (see below)
+2. generate the FMU directory with the FMIGenerator
+3. add C++-Code into FMU source stub
+4. build and deploy `.fmu` file
+5. run file through compliance checker
+
+### Test Scenarios
+
+#### State-less P-controller
+
+- input var: real, continuous, T (temperature in K)
+- output var: real, continuous, W (heating power in W)
+
+Logic: 
+
+     W = k_p * T
+
+#### State-less digital controller with dead-band
+
+- input var: real, continuous, T (temperature in K)
+- output var: real, continuous, W (heating power in W)
+- parameter: real, fixed, T_low (heating on)
+- parameter: real, fixed, T_high (heating off)
+- parameter: real, fixed, delay (min time in [s] between switching events)
+
+Logic: 
+
+     T < T_low and t_since_last_switch > delay:
+         switch heating on, remember last switch time
+     T > T_high and t_since_last_switch > delay:
+         switch heating off, remember last switch time
+
