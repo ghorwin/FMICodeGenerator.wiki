@@ -45,6 +45,7 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 
 - input var: real, continuous, T (temperature in K)
 - output var: real, continuous, W (heating power in W)
+- parameter: real, fixed, k_p (P-control constant)
 
 Logic: 
 
