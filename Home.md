@@ -48,17 +48,18 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
 
 - input: real, continuous, T (temperature in K)
-- output: real, continuous, W (heating power in W)
+- output: real, continuous, P (heating power in W)
 - parameter: real, fixed, initial=exact, k_p (P-control constant)
 
 Logic: 
 
-     W = k_p * T
+     P = k_p * T
 
 #### State-less digital controller with dead-band
 
 - input var: real, continuous, T (temperature in K)
-- output var: real, continuous, W (heating power in W)
+- output var: real, continuous, P (heating power in W)
+- parameter: real, fixed, P_on (heating power in W)
 - parameter: real, fixed, T_low (heating on)
 - parameter: real, fixed, T_high (heating off)
 - parameter: real, fixed, delay (min time in [s] between switching events)
