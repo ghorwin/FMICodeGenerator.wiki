@@ -19,7 +19,8 @@ fmiGen = FMIGenerator()
 fmiGen.modelName = "MyFirstFMU"
 fmiGen.description = "My first auto-generated FMU. Awesome, right?"
 fmiGen.targetDir = "../fmus" 
-# 'targetDir' can be relative path to current working directory or an absolute file path
+# 'targetDir' can be relative path to current working directory 
+# or an absolute file path
 
 # add variables to export
 v = VarDef("InputVar1", "continuous", "input", "exact", "Real") 
