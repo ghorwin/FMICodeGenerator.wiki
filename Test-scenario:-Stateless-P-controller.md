@@ -1,23 +1,40 @@
 # Generating the FMU
 
-1. run `scripts/main.py` to start the generator
+- run `scripts/main.py` to start the generator
 
 ## Basic Properties
 
-2. enter **P_Control** as model name
-3. select target directory, for example `/home/<MyUser>/FMUs`
-4. optionally enter a description
+- enter **P_Control** as model name
+- select target directory, for example `/home/<MyUser>/FMUs`
+- optionally enter a description
 
+![Basic Properties](screenshots/Test1_BasicProps.png)
+
+## Variables
+
+- specify the following variables
+
+**Name**  | **Unit**  | **Causality** | **Variability**  | **Initial value**
+--|---|---|---|--
+T  (sensor temperature)| K  | input  | continuous  | 293.15 (exact)
+P  (heating power)| W/m3  | output  | continuous  | 0 (calculated)
+T_limit (if T below, heating is turned on) | K  | parameter | fixed  | 276.15
+k_P | W/m3K | parameter | fixed | 20000
+
+![Variable definitions](screenshots/Test1_Variables.png)
+
+## Generate FMU directory and test-build FMU
+
+- confirm last page of wizard to finish generation
+
+![FMU Generation Log](screenshots/Test1_GenerationSuccess.png)
 
 
 File: `tests/check/p_control`
 
 
 
-- input: real, continuous, T (temperature in K)
-- output: real, continuous, P (heating power in W)
-- parameter: real, fixed, initial=exact, k_p (P-control constant)
 
-Logic: 
+Logic:
 
      P = k_p * T
