@@ -46,7 +46,7 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 
 Here is a list of test scenarios to test and demonstrate the functionality of the FMIGenerator. 
 
-- [stateless p-controller](#test-p-controller): Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
+- [stateless p-controller](test-p-controller): Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
 
 
 #### State-less digital controller with dead-band
