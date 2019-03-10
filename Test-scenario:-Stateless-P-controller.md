@@ -5,7 +5,7 @@
 ## Basic Properties
 
 - enter **P_Control** as model name
-- select target directory, for example `/home/<MyUser>/FMUs`
+- select target directory, for example `/home/<username>/FMUs`
 - optionally enter a description
 
 ![Basic Properties](screenshots/Test1_BasicProps.png)
@@ -29,9 +29,10 @@ k_P | W/m3K | parameter | fixed | 20000
 
 ![FMU Generation Log](screenshots/Test1_GenerationSuccess.png)
 
+You will notice, that **FMIGenerator** did also create a file `/home/<username>/FMUs/P_Control.input`, which is a JSON file holding the input data supplied to the wizard. If you want to run the wizard again, maybe modifying/correcting parameters on the way, the wizard will ask you after entering model name and output path, if the old input data shall be read again.
 
-File: `tests/check/p_control`
 
+## Implement FMU functionality
 
 
 
