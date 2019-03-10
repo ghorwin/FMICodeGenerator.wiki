@@ -44,19 +44,10 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 
 ### Test Scenarios
 
-#### State-less P-controller
+Here is a list of test scenarios to test and demonstrate the functionality of the FMIGenerator. 
 
-`tests/check/p_control`
+- [stateless p-controller](#test-p-controller): Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
 
-Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
-
-- input: real, continuous, T (temperature in K)
-- output: real, continuous, P (heating power in W)
-- parameter: real, fixed, initial=exact, k_p (P-control constant)
-
-Logic: 
-
-     P = k_p * T
 
 #### State-less digital controller with dead-band
 
