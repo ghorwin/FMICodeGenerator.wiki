@@ -16,10 +16,12 @@
 
 **Name**  | **Unit**  | **Causality** | **Variability**  | **Initial value**
 --|---|---|---|--
-T  (sensor temperature)| K  | input  | continuous  | 293.15 (exact)
-P  (heating power)| W/m3  | output  | continuous  | 0 (calculated)
-T_limit (if T below, heating is turned on) | K  | parameter | fixed  | 276.15
+T  | K  | input  | continuous  | 293.15 (exact)
+P  | W/m3  | output  | continuous  | 0 (calculated)
+T_limit | K  | parameter | fixed  | 276.15
 k_P | W/m3K | parameter | fixed | 20000
+
+**T** is the sensor temperature, **P** is the heating power, **T_limit** is the temperature threshold below which the heating is turned on.
 
 ![Variable definitions](screenshots/Test1_Variables.png)
 
