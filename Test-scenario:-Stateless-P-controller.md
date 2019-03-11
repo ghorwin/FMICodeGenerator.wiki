@@ -52,29 +52,22 @@ At first you will notice a block of C-defines:
 #define FMI_PARA_k_P 4
 ```
 
-Every variable defined in the wizard will get its own unique define that can be used in the code instead of native value references.
+Every variable defined in the wizard gets its own unique define that can be used in the code instead of native value references.
 
-Next, you will see the constructor code, where all the variables are initialized. Normally, you need not change anything here. While the values set here can be modified at will, **you must** insert the variables to the respective data maps here. `std::map` will automatically insert values at assignment. Note that parameters are handled just as regular input variables.
+In the constructor code all the variables are initialized. Normally, you need not change anything here. While the values set here can be modified at will, **you must** insert the variables to the respective data maps here. `std::map` will automatically insert values at assignment. Note that parameters are handled (stored) just as regular variables.
 
 ```cpp
 // initialize input variables and/or parameters
-m_realInput[FMI_INPUT_T] = 293.15;
-m_realInput[FMI_PARA_T_limit] = 276.15;
-m_realInput[FMI_PARA_k_P] = 20000;
+m_realVar[FMI_INPUT_T] = 293.15;
+m_realVar[FMI_PARA_T_limit] = 276.15;
+m_realVar[FMI_PARA_k_P] = 20000;
 
 // initialize output variables
-m_realOutput[FMI_OUTPUT_P] = 0;
+m_realVar[FMI_OUTPUT_P] = 0;
 ```
 
 
 The actual initialization code (if needed) goes into the function `init()`. In this test case we do not need anything here.
-```cpp
-void P_Control::init() {
-        ...
-        // actual initialization code
-        ...
-}
-```
 
 ### Implement ModelExchange functionality
 
@@ -84,7 +77,7 @@ The actual P-control code looks like this:
 
 with an additional check that if T >= T_limit the heating is turned off.
 
-The actual control logic is now implemented for ModelExchange, in the function `updateIfModified()`. The code only gets execute when any of the input variables (including parameters) have changed.
+The actual control logic is now implemented for ModelExchange, in the function `updateIfModified()`. The code only gets executed when any of the input variables (including parameters) have changed.
 ```cpp
 // model exchange: implementation of derivative and output update
 void P_Control::updateIfModified() {
@@ -92,25 +85,25 @@ void P_Control::updateIfModified() {
 		return;
 
 	// get input variables
-	double T = m_realInput[FMI_INPUT_T];
-	double T_limit = m_realInput[FMI_PARA_T_limit];
-	double k_P = m_realInput[FMI_PARA_k_P];
+	double T = m_realVar[FMI_INPUT_T];
+	double T_limit = m_realVar[FMI_PARA_T_limit];
+	double k_P = m_realVar[FMI_PARA_k_P];
 
-        // *** own code starts here ***
+	// *** own code starts here ***
 	double P = 0;
 	if (T < T_limit)
 		P = k_P*(T_limit - T);
 
 	// output variables
-	m_realOutput[FMI_OUTPUT_P] = P;
-        // *** own code ends here ***
+	m_realVar[FMI_OUTPUT_P] = P;
+	// *** own code ends here ***
 
 	// reset externalInputVarsModified flag
 	m_externalInputVarsModified = false;
 }
 ```
 
-With that code in place, ModelExchange functionality is already completed. For Co-Simulation, the code is effectively the same, since this simple model does not have a time-dependency (no time integration).
+With that code in place, ModelExchange functionality is already completed. For Co-Simulation the code is effectively the same, since this simple model does not have a time-dependency (no time integration).
 
 We just remove everything from the function `integrateTo()` and add simply a call to the modelExchange-calculation function.
 
@@ -161,4 +154,72 @@ Now, `P_Control.fmu` has been created.
 
 ## Test the FMU with the Compliance Checker
 
-...
+You can now run the FMU through the compliance checker:
+
+On Linux:
+
+```bash
+> fmuCheck.linux64 P_Control.fmu
+```
+
+
+```
+[INFO][FMUCHK] FMI compliance checker 2.0.4 [FMILibrary: 2.0.3] build date: Nov  6 2017
+[INFO][FMUCHK] Called with following options:
+[INFO][FMUCHK] /home/ghorwin/git/FMICodeGenerator/third_party/FMUChecker-2.0.4-linux64/fmuCheck.linux64 P_Control.fmu
+[INFO][FMUCHK] Will process FMU P_Control.fmu
+[INFO][FMILIB] XML specifies FMI standard version 2.0
+[INFO][FMI2XML] Found model identifiers for ModelExchange and CoSimulation
+[INFO][FMUCHK] Model name: P_Control
+[INFO][FMUCHK] Model GUID: {674ca730-438c-11e9-a167-247703254bb4}
+[INFO][FMUCHK] Model version: 1.0.0
+[INFO][FMUCHK] FMU kind: ModelExchange and CoSimulation
+[INFO][FMUCHK] The FMU contains:
+0 constants
+2 parameters
+0 discrete variables
+2 continuous variables
+1 inputs
+1 outputs
+0 local variables
+0 independent variables
+0 calculated parameters
+4 real variables
+0 integer variables
+0 enumeration variables
+0 boolean variables
+0 string variables
+
+[INFO][FMUCHK] No input data provided. In case of simulation initial values from FMU will be used.
+[INFO][FMUCHK] Printing output file header
+"time","P"
+[INFO][FMUCHK] Model identifier for ModelExchange: P_Control
+[INFO][FMILIB] Loading 'linux64' binary with 'default' platform types
+[INFO][FMUCHK] Version returned from ME FMU: '2.0'
+
+[INFO][FMUCHK] Initialized FMU for simulation starting at time 0
+0.0000000000000000E+00,0.0000000000000000E+00
+2.0000000000000000E-02,0.0000000000000000E+00
+4.0000000000000001E-02,0.0000000000000000E+00
+.
+.
+.
+9.9999999999998757E+00,0.0000000000000000E+00
+1.0000000000000000E+01,0.0000000000000000E+00
+[INFO][FMUCHK] Simulation finished successfully at time 10
+[INFO][FMUCHK] Model identifier for CoSimulation: P_Control
+[INFO][FMILIB] Loading 'linux64' binary with 'default' platform types
+[INFO][FMUCHK] Version returned from CS FMU:   2.0
+[INFO][FMUCHK] Initialized FMU for simulation starting at time 0
+1.0000000000000000E+01,0.0000000000000000E+00
+[INFO][FMUCHK] Simulation finished successfully at time 10
+FMU check summary:
+FMU reported:
+	0 warning(s) and error(s)
+Checker reported:
+	0 Warning(s)
+	0 Error(s)
+```
+Of course, currently, the actual functionality hasn't been triggered yet, since input data was not supplied.
+
+So, as a next test, we provide input temperatures and monitor the calculated heating load.
