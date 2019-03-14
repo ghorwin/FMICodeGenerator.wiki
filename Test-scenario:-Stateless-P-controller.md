@@ -1,8 +1,11 @@
-# Generating the FMU
+## Description
+This test case demonstrates/tests the FMICodeGenerator with a very simply P controller. This test also serves as tutorial on the way from the FMICodeGenerator wizard all the way through to the final complete FMU.
+
+## Generating the FMU
 
 - run `scripts/main.py` to start the generator
 
-## Basic Properties
+### Basic Properties
 
 - enter **P_Control** as model name
 - select target directory, for example `/home/<username>/FMUs`
@@ -10,7 +13,7 @@
 
 ![Basic Properties](screenshots/Test1_BasicProps.png)
 
-## Variables
+### Variables
 
 - specify the following variables
 
@@ -25,7 +28,7 @@ k_P | W/m3K | parameter | fixed | 20000
 
 ![Variable definitions](screenshots/Test1_Variables.png)
 
-## Generate FMU directory and test-build FMU
+### Generate FMU directory and test-build FMU
 
 - confirm last page of wizard to finish generation
 
