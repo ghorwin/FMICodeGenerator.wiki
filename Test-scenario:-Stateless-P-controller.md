@@ -19,10 +19,10 @@ This test case demonstrates/tests the FMICodeGenerator with a very simply P cont
 
 **Name**  | **Unit**  | **Causality** | **Variability**  | **Initial value**
 --|---|---|---|--
-T  | K  | input  | continuous  | 293.15 (exact)
+T  | K  | input  | continuous  | 293.15 (approx)
 P  | W/m3  | output  | continuous  | 0 (calculated)
-T_limit | K  | parameter | fixed  | 276.15
-k_P | W/m3K | parameter | fixed | 20000
+T_limit | K  | parameter | fixed  | 276.15 (exact)
+k_P | W/m3K | parameter | fixed | 20000 (exact)
 
 **T** is the sensor temperature, **P** is the heating power, **T_limit** is the temperature threshold below which the heating is turned on.
 
