@@ -236,3 +236,4 @@ Download the file [P_Control_in.csv](data/P_Control_in.csv) and copy it into the
 ```bash
 > ./fmuCheck.linux64 -i P_Control_in.csv -h 120 -s 864000 -o P_Control_cc.csv P_Control.fmu 
 ```
+You should get an output as in the reference result file [P_Control_cc.csv](data/P_Control_cc.csv).
