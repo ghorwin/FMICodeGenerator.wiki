@@ -226,3 +226,15 @@ Checker reported:
 Of course, currently, the actual functionality hasn't been triggered yet, since input data was not supplied.
 
 So, as a next test, we provide input temperatures and monitor the calculated heating load.
+
+### Running the compliance checker with reference input data
+
+We can generate input data using another simulation model. Here, I've done a Co-Simulation with another model, monitored the exchanged data and composed a `csv` file in the format requested by the FMI Compliance checker.
+
+- ![P_Control-input.csv](data/P_Control-input.csv)
+
+Command line (Linux):
+
+```bash
+> ./fmuCheck.linux64 -i P_Control-input.csv -h 120 -s 864000 -o P_Control_cc.csv P_Control.fmu 
+```
