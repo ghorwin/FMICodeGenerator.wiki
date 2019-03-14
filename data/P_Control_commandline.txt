@@ -1,0 +1,2 @@
+./fmuCheck.linux64 -i P_Control-input.csv -h 120 -s 864000 -o P_Control.cc P_Control.fmu 
+
