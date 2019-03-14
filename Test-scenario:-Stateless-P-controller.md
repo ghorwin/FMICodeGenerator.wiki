@@ -231,9 +231,7 @@ So, as a next test, we provide input temperatures and monitor the calculated hea
 
 We can generate input data using another simulation model. Here, I've done a Co-Simulation with another model, monitored the exchanged data and composed a `csv` file in the format requested by the FMI Compliance checker.
 
-- [P_Control_in.csv](data/P_Control_in.csv)
-
-Command line (Linux):
+Download the file [P_Control_in.csv](data/P_Control_in.csv) and copy it into the directory with the fmu. Then run the compliance checker with the following command line (Linux):
 
 ```bash
 > ./fmuCheck.linux64 -i P_Control_in.csv -h 120 -s 864000 -o P_Control_cc.csv P_Control.fmu 
