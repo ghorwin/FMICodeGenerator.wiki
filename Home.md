@@ -46,22 +46,7 @@ The FMUs created by the FMIGenerator are only backbones and lack specific functi
 
 Here is a list of test scenarios to test and demonstrate the functionality of the FMIGenerator. 
 
-- [Test-scenario: Stateless P-controller](wiki/Test-scenario:-Stateless-P-controller): Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
-
-
-#### State-less digital controller with dead-band
-
-- input var: real, continuous, T (temperature in K)
-- output var: real, continuous, P (heating power in W)
-- parameter: real, fixed, P_on (heating power in W)
-- parameter: real, fixed, T_low (heating on)
-- parameter: real, fixed, T_high (heating off)
-- parameter: real, fixed, delay (min time in [s] between switching events)
-
-Logic: 
-
-     T < T_low and t_since_last_switch > delay:
-         switch heating on, remember last switch time
-     T > T_high and t_since_last_switch > delay:
-         switch heating off, remember last switch time
+- [Stateless P-controller](wiki/Test-scenario:-Stateless-P-controller): Tests the very basic functionality (if FMU is well formed and modelDescription is syntactically correct). No serialization is needed, so there cannot be anything wrong with that.
+- [Stateless digital controller with dead-band](wiki/Test-scenario:-Stateless-digital-controller): Tests serialization functionality for a model with an internal state (or local variable).
+- [Lotka-Volterra (Predator-Prey) Model](wiki/Test-scenario:-Lotka-Volterra-(Predator-Prey)-Model): Tests generation of state variables, derivatives, modelDescription formulation and serialization code.
 
