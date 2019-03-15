@@ -32,54 +32,48 @@ Rules to implement:
 // Co-simulation: time integration
 void digital_control::integrateTo(double tCommunicationIntervalEnd) {
 
-	// state of FMU before integration:
-	//   m_currentTimePoint                  = t_IntervalStart;
-	//   m_realVar[FMI_OUTPUT_P]             = current heating power (=0, heating is off)
-	//   m_realVar[FMI_LOCAL_lastSwitchTime] = last time point when heating was switched on/off
+    // state of FMU before integration:
+    //   m_currentTimePoint = t_IntervalStart;
 
-	// get input variables
-	double T = m_realVar[FMI_INPUT_T];
-	double P_on = m_realVar[FMI_PARA_P_on];
-	double T_low = m_realVar[FMI_PARA_T_low];
-	double T_high = m_realVar[FMI_PARA_T_high];
-	double delay = m_realVar[FMI_PARA_delay];
-	double lastSwitchTime = m_realVar[FMI_LOCAL_lastSwitchTime];
+    // get input variables
+    double T = m_realVar[FMI_INPUT_T];
+    double P_on = m_realVar[FMI_PARA_P_on];
+    double T_low = m_realVar[FMI_PARA_T_low];
+    double T_high = m_realVar[FMI_PARA_T_high];
+    double delay = m_realVar[FMI_PARA_delay];
+    double lastSwitchTime = m_realVar[FMI_LOCAL_lastSwitchTime];
 
-	// *** own code starts here
+    // *** own code starts here
 
-	// we use the end time point of the communication interval to evaluate the delay criterion
+    // we use the end time point of the communication interval to evaluate the delay criterion
 
-	double P = m_realVar[FMI_OUTPUT_P];
-	if ((tCommunicationIntervalEnd-lastSwitchTime) > delay) {
-		if (T > T_high) {
-			P = P_on;
-			if (lastSwitchTime+delay > m_currentTimePoint)
-				lastSwitchTime += delay;
-			else
-				lastSwitchTime = tCommunicationIntervalEnd;
-		}
-		else if (T < T_low) {
-			P = 0;
-			if (lastSwitchTime+delay > m_currentTimePoint)
-				lastSwitchTime += delay;
-			else
-				lastSwitchTime = tCommunicationIntervalEnd;
-		}
-	}
+    double P = m_realVar[FMI_OUTPUT_P];
+    if ((tCommunicationIntervalEnd-lastSwitchTime) > delay) {
+        if (T > T_high) {
+            P = P_on;
+            if (lastSwitchTime+delay > m_currentTimePoint)
+                lastSwitchTime += delay;
+            else
+                lastSwitchTime = tCommunicationIntervalEnd;
+        }
+        else if (T < T_low) {
+            P = 0;
+            if (lastSwitchTime+delay > m_currentTimePoint)
+                lastSwitchTime += delay;
+            else
+                lastSwitchTime = tCommunicationIntervalEnd;
+        }
+    }
 
-	// output variables
-	m_realVar[FMI_OUTPUT_P] = P;
+    // output variables
+    m_realVar[FMI_OUTPUT_P] = P;
 
-	// *** own code ends here
+    // *** own code ends here
 
-	m_currentTimePoint = tCommunicationIntervalEnd;
+    m_currentTimePoint = tCommunicationIntervalEnd;
 
-	// state of FMU after integration:
-	//   m_currentTimePoint = tCommunicationIntervalEnd;
-	//   m_realVar[FMI_OUTPUT_P] = new heating power (=0, heating is off)
-	//   m_realVar[FMI_LOCAL_lastSwitchTime] = last time point when heating was switched on/off, 
-	//                                         updated to tCommunicationIntervalEnd when switch occurred
-
+    // state of FMU after integration:
+    //   m_currentTimePoint = tCommunicationIntervalEnd;
 }
 ```
 
