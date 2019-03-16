@@ -34,6 +34,8 @@ void digital_control::integrateTo(double tCommunicationIntervalEnd) {
 
     // state of FMU before integration:
     //   m_currentTimePoint = t_IntervalStart;
+    //   m_realVar[FMI_OUTPUT_P]             = current heating power (=0, heating is off)
+    //   m_realVar[FMI_LOCAL_lastSwitchTime] = last time point when heating was switched on/off
 
     // get input variables
     double T = m_realVar[FMI_INPUT_T];
@@ -74,6 +76,9 @@ void digital_control::integrateTo(double tCommunicationIntervalEnd) {
 
     // state of FMU after integration:
     //   m_currentTimePoint = tCommunicationIntervalEnd;
+    //   m_realVar[FMI_OUTPUT_P] = new heating power (=0, heating is off)
+    //   m_realVar[FMI_LOCAL_lastSwitchTime] = last time point when heating was switched on/off,
+    //                                         updated to tCommunicationIntervalEnd when switch occurred
 }
 ```
 
