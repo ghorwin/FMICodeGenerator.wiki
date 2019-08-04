@@ -22,21 +22,24 @@ Python doc strings according to PEP 257 (see https://www.python.org/dev/peps/pep
 
 class ExampleClass:
     """This class serves as coding style and documentation style example.
-    Class names (and type names in general) should be in camel-case and start with a capital letter.
+    Class names (and type names in general) should be in camel-case and start with 
+    a capital letter.
     """
     
     def __init__(self):
         """Construction, initializes member variables.
-        Note: member variables are camel-case as well, starting with lower-case letter. No prefix
-              is needed, since 'self.' is already identifying variables as member variables.
+        Note: member variables are camel-case as well, starting with lower-case 
+              letter. No prefix is needed, since 'self.' is already identifying 
+              variables as member variables.
         """
         
         self.someDataMember = ""
         self.someList = []
         
     def doSomething(self, firstNumber, someString):
-        """Member function names should be in camel case, starting with a lower-case letter.
-        Function documentation should include documentation of arguments.
+        """Member function names should be in camel case, starting with a 
+        lower-case letter. Function documentation should include documentation 
+        of arguments as follows.
         
         Arguments:
         firstNumber -- A number between 0 and 10
