@@ -27,11 +27,12 @@ class ExampleClass:
     
     def __init__(self):
         """Construction, initializes member variables.
-        Note prefix m_ of member variables!
+        Note: member variables are camel-case as well, starting with lower-case letter. No prefix
+              is needed, since 'self.' is already identifying variables as member variables.
         """
         
-        self.m_someDataMember = ""
-        self.m_someList = []
+        self.someDataMember = ""
+        self.someList = []
         
     def doSomething(self, firstNumber, someString):
         """Member function names should be in camel case, starting with a lower-case letter.
