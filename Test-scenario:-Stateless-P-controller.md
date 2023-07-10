@@ -40,7 +40,7 @@ The directory `/home/<username>/FMUs/P_Control` was created with the source code
 
 ## Implement FMU functionality
 
-To implement the FMU source code, you can use Qt Creator and open the project file `/home/<username>/FMUs/P_Control/projects/Qt/P_Control.pro`. This will also give you a convenient way of compiling/debugging your FMU code.
+To implement the FMU source code, you can use Qt Creator and open the project file `/home/<username>/FMUs/P_Control/P_Control.pro`. This will also give you a convenient way of compiling/debugging your FMU code.
 
 Alternatively, just open up the file `/home/<username>/FMUs/P_Control/src/P_Control.cpp` in your favourite text editor.
 
