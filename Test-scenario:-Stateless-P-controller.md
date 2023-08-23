@@ -157,7 +157,7 @@ Now, `P_Control.fmu` has been created.
 
 ## Test the FMU with the Compliance Checker
 
-You can now run the FMU through the compliance checker:
+You can now run the FMU through the compliance checker. You can download it from the FMI Tools webpage or extract it from the file `third_party/FMUChecker-2.0.4-linux64.zip`.
 
 On Linux:
 
